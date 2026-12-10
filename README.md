@@ -5,7 +5,7 @@ Decision-support web app that screens e-commerce product listings / packaging fo
 
 > **Not a legal authority.** Automated findings are first-pass screening only. A human reviewer must confirm before any enforcement conclusion.
 
----
+-------
 
 ## What it does
 
