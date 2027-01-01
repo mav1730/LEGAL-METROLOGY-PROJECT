@@ -1,6 +1,8 @@
-"""End-to-end demo check. Run with the D: venv so NER loads.
+"""End-to-end demo check (API + extraction smoke).
 
-    D:\\legal-metrology\\venv\\Scripts\\python.exe backend/scripts/verify_demo.py
+From backend/ with the project venv active (NER optional):
+
+    python scripts/verify_demo.py
 """
 
 from __future__ import annotations
@@ -50,7 +52,7 @@ def main() -> int:
     filled = _detected(hybrid)
     print(" hybrid atta:", filled or "(empty — NER off?)")
     if "manufacturer" not in filled:
-        print("WARN: manufacturer still empty — start D: venv with EXTRACTOR_MODE=hybrid")
+        print("WARN: manufacturer still empty — NER weights/torch missing; hybrid falls back to regex")
 
     print("\n== Flask health + sample scans ==")
     app = create_app()
