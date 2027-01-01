@@ -6,11 +6,10 @@ $Root = $PSScriptRoot
 if (-not $Root) { $Root = Get-Location }
 
 Write-Host ""
-Write-Host "Legal Metrology checker - starting both programs"
+Write-Host "MetroCheck - starting API and dashboard"
 Write-Host "Project: $Root"
 Write-Host ""
 
-# 1) Backend (D: venv if present - that Python has the NER model)
 $backendScript = Join-Path $Root "start-backend.ps1"
 Start-Process powershell -ArgumentList @(
     "-NoExit",
@@ -31,8 +30,7 @@ for ($i = 1; $i -le 40; $i++) {
             Write-Host ("  ner_available   = " + $h.ner_available)
             Write-Host ("  extractor_mode  = " + $h.extractor_mode)
             if (-not $h.ner_available) {
-                Write-Host "  WARNING: NER is OFF. You are probably on system Python, not D:\legal-metrology\venv."
-                Write-Host "  Close the backend window and run: D:\legal-metrology\scripts\start-backend.ps1"
+                Write-Host "  Note: NER weights are optional. Hybrid mode uses regex until model.safetensors is present."
             }
             break
         }
@@ -41,12 +39,11 @@ for ($i = 1; $i -le 40; $i++) {
     }
 }
 if (-not $ok) {
-    Write-Host "API did not start. Read the backend PowerShell window for the error."
-    Write-Host "Common cause: D:\legal-metrology\venv missing. Run D:\legal-metrology\scripts\setup-d-drive.ps1"
+    Write-Host "API did not start. Check the backend PowerShell window."
+    Write-Host "Typical fix: cd backend; py -3 -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt"
     exit 1
 }
 
-# 2) Frontend
 $frontendScript = Join-Path $Root "start-frontend.ps1"
 Start-Process powershell -ArgumentList @(
     "-NoExit",
@@ -70,16 +67,14 @@ Write-Host ""
 if ($ui) {
     Write-Host "Dashboard is up."
 } else {
-    Write-Host "Dashboard not answering yet. Check the frontend PowerShell window (npm install may still be running)."
+    Write-Host "Dashboard not answering yet. Check the frontend window (npm install may still be running)."
 }
 
 Write-Host ""
-Write-Host "Open these in Chrome:"
+Write-Host "Open these in a browser:"
 Write-Host "  Dashboard  http://127.0.0.1:5173/"
 Write-Host "  DemoMart   http://127.0.0.1:5000/demo/"
 Write-Host "  Health     http://127.0.0.1:5000/api/health"
 Write-Host ""
-Write-Host "First scans: honey URL (regex) then golden-grain-atta-5kg (NER)."
-Write-Host "Full story: docs\01-what-is-this.md  through  docs\05-demo-script-and-limits.md"
 Write-Host "Leave both PowerShell windows open. Closing them stops the site."
 Write-Host ""

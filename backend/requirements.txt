@@ -1,3 +1,11 @@
+# Flask MVP — install from the backend/ directory:
+#   python -m venv .venv && source .venv/bin/activate   # Windows: .\.venv\Scripts\Activate.ps1
+#   pip install -r requirements.txt
+#
+# Python 3.11+ (CI uses 3.11; local 3.12 also works).
+# Torch / transformers are NOT required for the API, DemoMart, regex extraction, or pytest.
+# Optional ML extras: requirements-ml.txt
+
 flask>=3.0.0
 flask-cors>=4.0.0
 requests>=2.31.0
@@ -8,8 +16,10 @@ reportlab>=4.0.0
 python-dotenv>=1.0.0
 werkzeug>=3.0.0
 
-# Optional (install if you have Tesseract engine)
+# Optional OCR (also needs a system Tesseract install)
 # pytesseract>=0.3.10
 
-# Browser rendering for real marketplace pages (binaries live on D: via PLAYWRIGHT_BROWSERS_PATH)
+# Optional browser rendering for live marketplace pages that block plain HTTP.
+# After pip install: playwright install chromium
+# Override browser cache with PLAYWRIGHT_BROWSERS_PATH if needed.
 playwright>=1.40.0

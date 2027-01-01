@@ -1,19 +1,43 @@
+# Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
+*$py.class
+*.so
+.Python
 .venv/
 venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Environment (keep committed examples)
 .env
+.env.*
+!.env.example
+!**/.env.example
+
+# Runtime data produced by the app
 backend/data/uploads/
 backend/data/reports/
+backend/data/samples/
 backend/data/*.db
 backend/data/compliance.db
+
+# Frontend
 frontend/node_modules/
 frontend/dist/
-.DS_Store
-*.log
+frontend/vite.config.js.timestamp-*
 
-# HuggingFace / NER weights (keep config + label2id; never commit 250MB safetensors)
+# HuggingFace / NER weights (keep config + label2id + tokenizer; never commit ~250MB safetensors)
 backend/app/ml/ner_model/*.safetensors
 backend/app/ml/ner_model/*.bin
 backend/app/ml/ner_model/runs/
@@ -23,6 +47,19 @@ huggingface/
 *.pt
 *.ckpt
 
-# Local dumps and Vite's temporary config bundle
+# OS / editor / logs / archives
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Local dumps
 tree.txt
-frontend/vite.config.js.timestamp-*

@@ -1,24 +1,41 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
-# Keep heavy browser binaries on D: by default (saves C: space)
-_DEFAULT_PLAYWRIGHT = Path(r"D:\legal-metrology\browsers")
-if "PLAYWRIGHT_BROWSERS_PATH" not in os.environ and _DEFAULT_PLAYWRIGHT.is_dir():
-    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(_DEFAULT_PLAYWRIGHT)
-
 BASE_DIR = Path(__file__).resolve().parents[1]
-# Runtime data (DB, uploads, reports) also prefer D: when available
-_DEFAULT_DATA = Path(r"D:\legal-metrology\data")
+
+
+def _windows_dev_root() -> Path | None:
+    """Optional developer layout on Windows only (``D:\\legal-metrology``).
+
+    Raw ``D:\\...`` strings are a single relative filename on POSIX and must
+    never be mkdir'd (they pollute the clone as ``D:\\legal-metrology\\data``).
+    """
+    if sys.platform != "win32":
+        return None
+    root = Path("D:/legal-metrology")
+    return root if root.is_dir() else None
+
+
+_WIN_DEV = _windows_dev_root()
+
+# Optional local Playwright browser cache (developer machine only)
+if "PLAYWRIGHT_BROWSERS_PATH" not in os.environ and _WIN_DEV is not None:
+    _browser_dir = _WIN_DEV / "browsers"
+    if _browser_dir.is_dir():
+        os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(_browser_dir)
+
+# Runtime data (DB, uploads, reports)
 if os.getenv("DATA_DIR"):
     DATA_DIR = Path(os.getenv("DATA_DIR")).resolve()
-elif _DEFAULT_DATA.parent.is_dir():
-    DATA_DIR = _DEFAULT_DATA
+elif _WIN_DEV is not None:
+    DATA_DIR = _WIN_DEV / "data"
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 else:
     DATA_DIR = (BASE_DIR / "data").resolve()
